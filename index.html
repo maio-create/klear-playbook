@@ -10,8 +10,9 @@ h1{font-size:clamp(30px,5vw,48px);line-height:1.1;margin:20px 0 10px;text-align:
 @media(max-width:720px){.grid{grid-template-columns:1fr}}
 .card{display:flex;flex-direction:column;gap:14px;background:#fff;border-radius:22px;padding:30px 28px 26px;text-decoration:none;color:inherit;border:1px solid #EEE5D8;border-top:6px solid var(--c);box-shadow:0 10px 30px rgba(31,41,55,.06);transition:transform .15s,box-shadow .15s}
 .card:hover,.card:focus-visible{transform:translateY(-4px);box-shadow:0 16px 38px rgba(31,41,55,.12);outline:none}
-.logo{height:64px;display:flex;align-items:center;gap:12px}.logo svg{height:100%;width:auto}
+.logo{height:64px;display:flex;align-items:center;gap:12px}.logo svg{height:64px;width:64px;flex:none}
 .name{font-size:30px;font-weight:700;letter-spacing:-.01em}
+.kar .logo svg{height:54px;width:54px}
 .kar .name{font-family:'Lexend Deca',system-ui,sans-serif;font-weight:600}
 .tag{align-self:flex-start;font-size:12px;font-weight:600;color:var(--ink);background:var(--bg);border-radius:99px;padding:5px 12px}
 .desc{color:#4B5563;line-height:1.5;margin:0;font-size:15px}
@@ -26,7 +27,7 @@ h1{font-size:clamp(30px,5vw,48px);line-height:1.1;margin:20px 0 10px;text-align:
 <p class="lede">Deux produits, deux playbooks. Clique sur celui dont tu as besoin, tu y trouveras l'argumentaire, la démo, les tarifs et le support.</p>
 <div class="grid">
   <a class="card klear" href="klear/index.html">
-    <div class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 271">
+    <div class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="29 20.6 244 238.4">
         <g transform="translate(0,271) scale(0.1,-0.1)" fill="#FFB300" stroke="none" fill-rule="evenodd">
           <path d="M1473 2490 c-42 -26 -123 -116 -123 -138 0 -20 102 -133 135 -150 11 -5 29 -6 40 -2 33 13 135 126 135 150 0 25 -110 145 -140 153 -10 3 -31 -3 -47 -13z"/>
           <path d="M1073 2097 c-48 -49 -63 -70 -63 -93 0 -24 36 -65 233 -261 200 -201 237 -233 263 -233 25 0 62 33 267 238 149 150 237 245 237 258 0 29 -129 154 -160 154 -18 0 -65 -41 -184 -160 l-160 -160 -161 160 c-117 116 -168 160 -185 160 -15 0 -45 -22 -87 -63z"/>
@@ -42,7 +43,7 @@ h1{font-size:clamp(30px,5vw,48px);line-height:1.1;margin:20px 0 10px;text-align:
     <span class="go">Ouvrir le playbook Klear →</span>
   </a>
   <a class="card kar" href="karre/index.html">
-    <div class="logo"><svg viewBox="0 0 180 180" style="color:#FF5722" aria-hidden="true"><use href="#karre-picto"/></svg><span class="name">Karré</span></div>
+    <div class="logo"><svg viewBox="1.1 1.9 176.8 175.9" style="color:#FF5722" aria-hidden="true"><use href="#karre-picto"/></svg><span class="name">Karré</span></div>
     <span class="tag">Interventions terrain · Maintenance</span>
     <p class="desc">Planning des techniciens, tournées optimisées, interventions et tickets suivis de la demande à la clôture.</p>
     <span class="go">Ouvrir le playbook Karré →</span>
