@@ -978,7 +978,7 @@
 .tk-file-chip button:hover{color:#C0392B}
 .tk-files-hint{color:var(--ink-soft);font-size:12px}
 </style>
-<style>.switch-pb{display:inline-flex;align-items:center;gap:6px;font:600 12.5px/1 system-ui,sans-serif;color:#6B7280;text-decoration:none;border:1px solid #E5E7EB;border-radius:99px;padding:8px 12px;background:#fff;white-space:nowrap}.switch-pb:hover{color:#111;border-color:#9CA3AF}@media(max-width:900px){.switch-pb{display:none}}</style></head>
+</head>
 <body>
 
 <!-- ============ SVG ICON SPRITE (remplace les émojis) ============ -->
@@ -1057,7 +1057,7 @@
         <button data-lang="de">🇩🇪 Deutsch</button>
       </div>
     </div>
-    <a class="switch-pb" href="../index.html" title="Changer de playbook">⇄ Klear / Karré</a><button class="tool-btn" id="btn-search" title="Rechercher dans le playbook">
+    <button class="tool-btn" id="btn-search" title="Rechercher dans le playbook">
       <svg class="pico"><use href="#i-search"/></svg><span class="btn-label" data-i18n="ui.search">Rechercher</span><kbd>Ctrl K</kbd>
     </button>
     <div class="prog-ring" id="prog-ring" title="Progression de ta lecture" onclick="showView('home')">
@@ -4046,7 +4046,7 @@
   (function(){
     const qWrap = document.getElementById('quote-preview-wrap');
     if(!qWrap) return;
-    const QPRICES = { smart:{annuel:15, mensuel:22}, business:{annuel:25, mensuel:37} };
+    const QPRICES = { smart:{annuel:180, mensuel:22}, business:{annuel:300, mensuel:37} }; // annuel = prix par licence pour 12 mois (15 €/25 € par mois) ; mensuel = par mois
   // ----- BU : langue du devis, devises proposées, mode de TVA, entité qui émet le devis
   const BU_CFG = {
     fr:  {label:'BU France',        lang:'fr', vat:'select'},
