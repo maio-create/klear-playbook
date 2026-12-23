@@ -98,6 +98,23 @@
   .hero h1 em{font-style:normal; color:var(--yellow);}
   .hero p.lede{font-size:16.5px; color:var(--ink-soft); max-width:600px; margin-top:16px; font-weight:400;}
 
+
+  .demo-home{background:#fff; border:1px solid var(--line,#EEE5D8); border-radius:20px; padding:22px 24px 24px; margin:0 0 22px; box-shadow:var(--shadow);}
+  .demo-home .dh-top{display:flex; align-items:flex-start; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:14px;}
+  .demo-home h3{margin:0 0 4px; font-size:19px;}
+  .demo-home p{margin:0; color:var(--ink-soft,#6B7280); font-size:14px;}
+  .demo-home .dh-langs{display:flex; gap:6px; flex-wrap:wrap;}
+  .demo-home .dh-langs button{border:1px solid #E5E7EB; background:#fff; border-radius:99px; padding:8px 14px; font:600 13px/1 inherit; font-family:inherit; cursor:pointer; color:var(--ink,#1F2937);}
+  .demo-home .dh-langs button:hover{border-color:var(--yellow); background:var(--yellow-tint,#FFF8E1);}
+  .demo-home .dh-langs button.active{background:var(--yellow); border-color:var(--yellow); color:#fff;}
+  .demo-home .dh-frame{position:relative; width:100%; max-width:600px; margin:0 auto; aspect-ratio:16/9; border-radius:14px; overflow:hidden; background:var(--dark,#1F2937);}
+  .demo-home iframe{position:absolute; inset:0; width:100%; height:100%; border:0; display:block;}
+  .demo-home .dh-link{display:flex; align-items:center; gap:10px; flex-wrap:wrap; justify-content:center; max-width:600px; margin:14px auto 0; font-size:13px;}
+  .demo-home .dh-lbl{font-weight:600; color:var(--ink-soft,#6B7280);}
+  .demo-home .dh-link a{color:var(--ink,#1F2937); text-decoration:underline; text-underline-offset:3px; word-break:break-all;}
+  .demo-home .dh-link button{border:1px solid var(--yellow); background:var(--yellow-tint,#FFF8E1); color:var(--ink,#1F2937); border-radius:99px; padding:8px 14px; font:600 13px/1 inherit; font-family:inherit; cursor:pointer; white-space:nowrap;}
+  .demo-home .dh-link button:hover{background:var(--yellow); color:#fff;}
+  .demo-home .dh-link button.ok{background:#16A37F; border-color:#16A37F; color:#fff;}
   .gateway-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:16px; margin-bottom:20px;}
   @media(max-width:820px){ .gateway-grid{grid-template-columns:repeat(2,1fr);} .hero h1{font-size:30px;} }
 
@@ -978,7 +995,7 @@
 .tk-file-chip button:hover{color:#C0392B}
 .tk-files-hint{color:var(--ink-soft);font-size:12px}
 </style>
-</head>
+<style>.switch-pb{display:inline-flex;align-items:center;gap:6px;font:600 12.5px/1 system-ui,sans-serif;color:#6B7280;text-decoration:none;border:1px solid #E5E7EB;border-radius:99px;padding:8px 12px;background:#fff;white-space:nowrap}.switch-pb:hover{color:#111;border-color:#9CA3AF}@media(max-width:900px){.switch-pb{display:none}}</style></head>
 <body>
 
 <!-- ============ SVG ICON SPRITE (remplace les émojis) ============ -->
@@ -1057,7 +1074,7 @@
         <button data-lang="de">🇩🇪 Deutsch</button>
       </div>
     </div>
-    <button class="tool-btn" id="btn-search" title="Rechercher dans le playbook">
+    <a class="switch-pb" href="../index.html" title="Changer de playbook">⇄ Klear / Karré</a><button class="tool-btn" id="btn-search" title="Rechercher dans le playbook">
       <svg class="pico"><use href="#i-search"/></svg><span class="btn-label" data-i18n="ui.search">Rechercher</span><kbd>Ctrl K</kbd>
     </button>
     <div class="prog-ring" id="prog-ring" title="Progression de ta lecture" onclick="showView('home')">
@@ -1078,6 +1095,29 @@
     <span class="eyebrow"><svg class="pico"><use href="#i-rocket"/></svg> <span data-i18n="hero.eyebrow">Usage interne — équipe Kizeo</span></span>
     <h1 data-i18n-html="hero.title"><em>KLEAR</em>, de K à Z.</h1>
     <p class="lede" data-i18n="hero.lede">Le cockpit terrain du BTP, pensé pour réconcilier le bureau et le chantier. Ce playbook rassemble tout ce qu'il faut savoir sur Klear : comment en parler, le vendre, le dépanner et le faire évoluer, jour après jour. Choisis ton entrée par thématique et retrouve en quelques clics l'essentiel, sourcé et à jour.</p>
+  </div>
+
+  <div class="demo-home" id="demo-home">
+    <div class="dh-top">
+      <div>
+        <h3 data-i18n="home.video.h">Klear en 90 secondes</h3>
+        <p data-i18n="home.video.p">Choisis la langue, la bonne vidéo s'affiche.</p>
+      </div>
+      <div class="dh-langs" id="dh-langs">
+        <button data-lang="fr">🇫🇷 Français</button>
+        <button data-lang="en">🇬🇧 English</button>
+        <button data-lang="es">🇪🇸 Español</button>
+        <button data-lang="de">🇩🇪 Deutsch</button>
+      </div>
+    </div>
+    <div class="dh-frame" id="dh-frame">
+      <iframe id="dh-iframe" title="Démo Klear" frameborder="0" allowfullscreen webkitallowfullscreen mozallowfullscreen loading="lazy"></iframe>
+    </div>
+    <div class="dh-link">
+      <span class="dh-lbl" data-i18n="home.video.link">Lien à envoyer à un client</span>
+      <a id="dh-url" href="#" target="_blank" rel="noopener"></a>
+      <button type="button" id="dh-copy" data-i18n="home.video.copy">Copier le lien</button>
+    </div>
   </div>
 
   <div class="gateway-grid">
@@ -2786,6 +2826,10 @@
     "banner.quiz.h": {fr:"Teste-toi : le quiz Klear", en:"Test yourself: the Klear quiz", es:"Ponte a prueba: el quiz de Klear", de:"Teste dich: das Klear-Quiz"},
     "banner.quiz.p": {fr:"10 questions tirées du playbook pour vérifier que tout est bien rentré. Sans pression, sans note au bulletin.", en:"10 questions from the playbook to check it all sank in. No pressure, no grades.", es:"10 preguntas del playbook para comprobar que todo ha quedado claro. Sin presión, sin notas.", de:"10 Fragen aus dem Playbook, um zu prüfen, ob alles hängen geblieben ist. Ohne Druck, ohne Noten."},
     "banner.quiz.cta": {fr:"Lancer le quiz →", en:"Start the quiz →", es:"Empezar el quiz →", de:"Quiz starten →"},
+    "home.video.h": {fr:"Klear en 90 secondes", en:"Klear in 90 seconds", es:"Klear en 90 segundos", de:"Klear in 90 Sekunden"},
+    "home.video.p": {fr:"La version courte, à envoyer sans modération. Choisis la langue, la bonne vidéo s'affiche.", en:"The short version, easy to forward. Pick a language and the right video shows up.", es:"La versión corta, fácil de enviar. Elige el idioma y aparece el vídeo correcto.", de:"Die Kurzversion, leicht weiterzuschicken. Sprache wählen, das passende Video erscheint."},
+    "home.video.link": {fr:"Lien à envoyer à un client", en:"Link to send to a client", es:"Enlace para enviar a un cliente", de:"Link für Kunden"},
+    "home.video.copy": {fr:"Copier le lien", en:"Copy link", es:"Copiar enlace", de:"Link kopieren"},
     "banner.videos.h": {fr:"Vidéos de démo Klear", en:"Klear demo videos", es:"Vídeos de demo de Klear", de:"Klear-Demovideos"},
     "banner.videos.p": {fr:"La démo complète en vidéo, en français, anglais, allemand et espagnol — à envoyer directement à un client.", en:"The full demo on video, in French, English, German and Spanish — ready to send straight to a customer.", es:"La demo completa en vídeo, en francés, inglés, alemán y español — lista para enviar directamente a un cliente.", de:"Die komplette Demo als Video, auf Französisch, Englisch, Deutsch und Spanisch — direkt an einen Kunden versendbar."},
     "banner.videos.cta": {fr:"Voir les vidéos →", en:"Watch the videos →", es:"Ver los vídeos →", de:"Videos ansehen →"},
@@ -5159,6 +5203,31 @@
   // ---------- init ----------
   renderProgress();
 
+
+(function(){
+  var IDS={"fr": "ef33e117c93b4f1db73d75d99c1507f6", "en": "09ad2e8206e64d7abc76e400c405fcb7", "es": "d175387266be4e37a539b2e26c42390b", "de": "f8a89a5315494b26b8e0ed33a69259e5"};
+  var fr=document.getElementById('dh-iframe'), box=document.getElementById('dh-langs'), url=document.getElementById('dh-url'), cp=document.getElementById('dh-copy');
+  if(!fr||!box) return;
+  var curLang='fr';
+  function share(l){ return 'https://www.loom.com/share/'+IDS[l]; }
+  function show(l){
+    if(!IDS[l]) l='fr'; curLang=l;
+    fr.src='https://www.loom.com/embed/'+IDS[l];
+    url.href=share(l); url.textContent=share(l).replace('https://','');
+    box.querySelectorAll('button').forEach(function(b){ b.classList.toggle('active', b.dataset.lang===l); });
+  }
+  box.querySelectorAll('button').forEach(function(b){ b.addEventListener('click', function(){ show(b.dataset.lang); }); });
+  function flash(){ var t=cp.textContent; cp.classList.add('ok'); cp.textContent='✓'; setTimeout(function(){ cp.classList.remove('ok'); cp.textContent=t; applyBack(); },1600); }
+  function applyBack(){ var k=cp.getAttribute('data-i18n'); }
+  cp.addEventListener('click', function(){
+    var txt=share(curLang);
+    function fallback(){ var ta=document.createElement('textarea'); ta.value=txt; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); }catch(e){} document.body.removeChild(ta); flash(); }
+    if(navigator.clipboard&&window.isSecureContext){ navigator.clipboard.writeText(txt).then(flash,fallback); } else fallback();
+  });
+  function cur(){ try{ return localStorage.getItem('klear_lang')||'fr'; }catch(e){ return 'fr'; } }
+  show(cur());
+  new MutationObserver(function(){ var l=document.documentElement.lang; if(l && l!==curLang) show(l); }).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+})();
 </script>
 </body>
 </html>

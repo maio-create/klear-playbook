@@ -510,6 +510,22 @@ table.kt{font-size:13px}table.kt th,table.kt td{padding:11px 8px}
 .pq-th img{height:84px;border-radius:6px;display:block}
 .pq-th.on,.pq-th:hover{border-color:var(--orange);opacity:1}
 
+.demo-home{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px 24px 24px;margin:26px 0 8px;box-shadow:0 10px 30px rgba(31,41,55,.06)}
+.demo-home .dh-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+.demo-home h3{margin:0 0 4px;font-size:19px}.demo-home p{margin:0;color:var(--ink-soft);font-size:14px}
+.demo-home .dh-langs{display:flex;gap:6px;flex-wrap:wrap}
+.demo-home .dh-langs button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:8px 14px;font:600 13px/1 inherit;font-family:inherit;cursor:pointer;color:var(--dark)}
+.demo-home .dh-langs button:hover{border-color:var(--orange);background:var(--tint)}
+.demo-home .dh-langs button.active{background:var(--orange);border-color:var(--orange);color:#fff}
+.demo-home .dh-frame{position:relative;width:100%;max-width:600px;margin:0 auto;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:var(--dark)}
+.demo-home iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.demo-home .dh-link{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;max-width:600px;margin:14px auto 0;font-size:13px}
+.demo-home .dh-lbl{font-weight:600;color:var(--ink-soft)}
+.demo-home .dh-link a{color:var(--dark);text-decoration:underline;text-underline-offset:3px;word-break:break-all;font-weight:500}
+.demo-home .dh-link button{border:1px solid var(--orange);background:var(--tint);color:var(--dark);border-radius:99px;padding:8px 14px;font:600 13px/1 inherit;font-family:inherit;cursor:pointer;white-space:nowrap}
+.demo-home .dh-link button:hover{background:var(--orange);color:#fff}
+.demo-home .dh-link button.ok{background:#16A37F;border-color:#16A37F;color:#fff}
+
 </style>
 <style>.switch-pb{display:inline-flex;align-items:center;gap:6px;font:600 12.5px/1 system-ui,sans-serif;color:#6B7280;text-decoration:none;border:1px solid #E5E7EB;border-radius:99px;padding:8px 12px;background:#fff;white-space:nowrap}.switch-pb:hover{color:#111;border-color:#9CA3AF}@media(max-width:900px){.switch-pb{display:none}}</style></head>
 <body>
@@ -574,6 +590,26 @@ table.kt{font-size:13px}table.kt th,table.kt td{padding:11px 8px}
     <span class="eyebrow"><svg class="pico"><use href="#i-rocket"/></svg> Usage interne — équipe Kizeo</span>
     <h1><em>Karré</em>, le FSM sans usine à gaz.</h1>
     <p class="lede">Le cockpit des interventions pour les PME de service et de maintenance, pensé pour réconcilier le bureau et les techniciens en tournée. Ce playbook rassemble tout ce qu'il faut savoir sur Karré : comment en parler, le vendre, le dépanner et le faire évoluer, jour après jour. Choisis ton entrée par thématique et retrouve en quelques clics l'essentiel.</p>
+  </div>
+  <div class="demo-home" id="demo-home">
+    <div class="dh-top">
+      <div>
+        <h3>Karré en 90 secondes</h3>
+        <p>La version courte, à envoyer sans modération. Choisis la langue, la bonne vidéo s'affiche.</p>
+      </div>
+      <div class="dh-langs" id="dh-langs">
+        <button data-lang="fr">🇫🇷 Français</button>
+        <button data-lang="en">🇬🇧 English</button>
+        <button data-lang="es">🇪🇸 Español</button>
+        <button data-lang="de">🇩🇪 Deutsch</button>
+      </div>
+    </div>
+    <div class="dh-frame"><iframe id="dh-iframe" title="Démo Karré" frameborder="0" allowfullscreen webkitallowfullscreen mozallowfullscreen loading="lazy"></iframe></div>
+    <div class="dh-link">
+      <span class="dh-lbl">Lien à envoyer à un client</span>
+      <a id="dh-url" href="#" target="_blank" rel="noopener"></a>
+      <button type="button" id="dh-copy">Copier le lien</button>
+    </div>
   </div>
   <div class="gateway-grid">
     <div class="gate-card commercial" onclick="showView('commercial')"><span class="eyebrow-tag">Convaincre</span><span class="icon"><svg class="pico"><use href="#i-target"/></svg></span><h3>Argumentaire</h3><p>Pitch, Karré vs Forms et Klear, retours clients, cas d'usage.</p></div>
@@ -2257,6 +2293,24 @@ buildAcc();buildIdx();updCount();
   ths.forEach((t,k)=>t.addEventListener('click',()=>go(k)));
   document.getElementById('pq-prev').addEventListener('click',()=>go(cur-1));
   document.getElementById('pq-next').addEventListener('click',()=>go(cur+1));
+})();
+
+(function(){
+  var IDS={"fr": "d7bfb906600048c481f122381b97a61f", "en": "726b851c2ef0481692eeb42785d81ba3", "es": "5030a060a6df49ddb6de82b6cf95c1ad", "de": "9c60b86ba2de4d0088d3a232074de011"};
+  var fr=document.getElementById('dh-iframe'), box=document.getElementById('dh-langs'), url=document.getElementById('dh-url'), cp=document.getElementById('dh-copy');
+  if(!fr||!box) return;
+  var curLang='fr';
+  function share(l){ return 'https://www.loom.com/share/'+IDS[l]; }
+  function show(l){ if(!IDS[l]) l='fr'; curLang=l; fr.src='https://www.loom.com/embed/'+IDS[l]; url.href=share(l); url.textContent=share(l).replace('https://','');
+    box.querySelectorAll('button').forEach(function(b){ b.classList.toggle('active', b.dataset.lang===l); }); }
+  box.querySelectorAll('button').forEach(function(b){ b.addEventListener('click', function(){ show(b.dataset.lang); }); });
+  function flash(){ var t=cp.textContent; cp.classList.add('ok'); cp.textContent='Lien copié ✓'; setTimeout(function(){ cp.classList.remove('ok'); cp.textContent=t; },1600); }
+  cp.addEventListener('click', function(){
+    var txt=share(curLang);
+    function fallback(){ var ta=document.createElement('textarea'); ta.value=txt; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); }catch(e){} document.body.removeChild(ta); flash(); }
+    if(navigator.clipboard&&window.isSecureContext){ navigator.clipboard.writeText(txt).then(flash,fallback); } else fallback();
+  });
+  show('fr');
 })();
 
 </script>
